@@ -35,7 +35,7 @@ use tokio::{
 #[tokio::main(flavor = "current_thread")]
 async fn main() -> Result<(), Box<RusotoError<RusotoError<()>>>> {
     lazy_static! {
-        static ref DESCRIPTION: String = format!(env!("CARGO_PKG_VERSION"));
+        static ref DESCRIPTION: String = env!("CARGO_PKG_VERSION").to_string();
     };
 
     let options = cli::Options::parse();
@@ -259,7 +259,7 @@ async fn main() -> Result<(), Box<RusotoError<RusotoError<()>>>> {
     } else {
         println!(
             "Failed to create the rolling log file appender {}",
-            &log_file
+            log_file
         );
     }
 
@@ -425,7 +425,7 @@ async fn get_zone_id(client: &Route53Client, zone_name: &str) -> String {
 /// Returns an empty string if no service responds with a valid IP address.
 ///
 /// - `ipaddresses` - override list of service hostnames (e.g. `ifconfig.me/ip`);
-///                   falls back to the built-in list when `None` or fewer than two entries
+///   falls back to the built-in list when `None` or fewer than two entries
 async fn get_external_ip_address(ipaddresses: &Option<Vec<String>>) -> String {
     let mut futures = FuturesUnordered::new();
 

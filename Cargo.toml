@@ -39,4 +39,3 @@ rusoto_route53 = { version="0.48", default-features=false, features=["rustls"] }
 tokio = { version = "1.49.0", features = ["macros"] }
 dirs-next = "2.0"
 snapcraft = "1.0.0"
-call_logger = "1.0.1"
