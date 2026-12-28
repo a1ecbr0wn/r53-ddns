@@ -160,7 +160,7 @@ jobs:
         uses: actions/download-artifact@v8.0.2
 
       - name: Create CLI Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           body_path: CHANGELOG.md
           name: "Release ${{ github.ref_name }}"
